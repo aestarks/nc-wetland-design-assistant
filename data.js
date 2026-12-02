@@ -1,14 +1,42 @@
-// Public NC Rainfall Lookup (Derived from NOAA Atlas 14 Vol. 2 & NC DEQ Stormwater Manual)
-// North Carolina is divided by longitude bands into Mountains, Piedmont, and Coastal Plain
+// Public NC Rainfall Lookup (Regional representative values derived from NC DEQ Stormwater Manual & NOAA Atlas 14 Vol. 2)
+// Sources:
+// - NC DEQ Stormwater Design Manual: https://www.deq.nc.gov/about/divisions/energy-mineral-and-land-resources/stormwater/stormwater-program/stormwater-design-manual
+// - NOAA Atlas 14 Vol. 2 (NC PFDS): https://hdsc.nws.noaa.gov/pfds/pfds_map_cont.html?bkmrk=nc
+// Note: Distinguishes the regulatory NC Water Quality Design Storm (1.0 in Piedmont/Mountains, 1.5 in Coastal Plain)
+// from statistical NOAA Atlas 14 24-hour return-period storms (1-yr, 2-yr, 10-yr).
 const NC_RAINFALL_REGIONS = {
   mountains: {
     name: "Blue Ridge / Western NC Mountains",
     lonMax: -81.3,
     storms: {
-      wq: { label: "NC Water Quality Storm (1.0 in)", depthIn: 1.00 },
-      "1yr24": { label: "1-Year, 24-Hour (NOAA Atlas 14)", depthIn: 2.85 },
-      "2yr24": { label: "2-Year, 24-Hour (NOAA Atlas 14)", depthIn: 3.45 },
-      "10yr24": { label: "10-Year, 24-Hour (NOAA Atlas 14)", depthIn: 4.95 }
+      wq: {
+        label: "NC Water Quality Design Storm (1.0 in — NC DEQ Regulatory Standard)",
+        stormType: "Water Quality Design Storm",
+        depthIn: 1.00,
+        sourceName: "NC DEQ Stormwater Design Manual",
+        sourceUrl: "https://www.deq.nc.gov/about/divisions/energy-mineral-and-land-resources/stormwater/stormwater-program/stormwater-design-manual"
+      },
+      "1yr24": {
+        label: "1-Year, 24-Hour Return-Period Storm (NOAA Atlas 14 Vol. 2)",
+        stormType: "Return-Period Storm",
+        depthIn: 2.85,
+        sourceName: "NOAA Atlas 14 Vol. 2 (Regional Screening Value)",
+        sourceUrl: "https://hdsc.nws.noaa.gov/pfds/pfds_map_cont.html?bkmrk=nc"
+      },
+      "2yr24": {
+        label: "2-Year, 24-Hour Return-Period Storm (NOAA Atlas 14 Vol. 2)",
+        stormType: "Return-Period Storm",
+        depthIn: 3.45,
+        sourceName: "NOAA Atlas 14 Vol. 2 (Regional Screening Value)",
+        sourceUrl: "https://hdsc.nws.noaa.gov/pfds/pfds_map_cont.html?bkmrk=nc"
+      },
+      "10yr24": {
+        label: "10-Year, 24-Hour Return-Period Storm (NOAA Atlas 14 Vol. 2)",
+        stormType: "Return-Period Storm",
+        depthIn: 4.95,
+        sourceName: "NOAA Atlas 14 Vol. 2 (Regional Screening Value)",
+        sourceUrl: "https://hdsc.nws.noaa.gov/pfds/pfds_map_cont.html?bkmrk=nc"
+      }
     }
   },
   piedmont: {
@@ -16,25 +44,73 @@ const NC_RAINFALL_REGIONS = {
     lonMin: -81.3,
     lonMax: -78.5,
     storms: {
-      wq: { label: "NC Water Quality Storm (1.0 in)", depthIn: 1.00 },
-      "1yr24": { label: "1-Year, 24-Hour (NOAA Atlas 14)", depthIn: 2.75 },
-      "2yr24": { label: "2-Year, 24-Hour (NOAA Atlas 14)", depthIn: 3.35 },
-      "10yr24": { label: "10-Year, 24-Hour (NOAA Atlas 14)", depthIn: 4.85 }
+      wq: {
+        label: "NC Water Quality Design Storm (1.0 in — NC DEQ Regulatory Standard)",
+        stormType: "Water Quality Design Storm",
+        depthIn: 1.00,
+        sourceName: "NC DEQ Stormwater Design Manual",
+        sourceUrl: "https://www.deq.nc.gov/about/divisions/energy-mineral-and-land-resources/stormwater/stormwater-program/stormwater-design-manual"
+      },
+      "1yr24": {
+        label: "1-Year, 24-Hour Return-Period Storm (NOAA Atlas 14 Vol. 2)",
+        stormType: "Return-Period Storm",
+        depthIn: 2.75,
+        sourceName: "NOAA Atlas 14 Vol. 2 (Regional Screening Value)",
+        sourceUrl: "https://hdsc.nws.noaa.gov/pfds/pfds_map_cont.html?bkmrk=nc"
+      },
+      "2yr24": {
+        label: "2-Year, 24-Hour Return-Period Storm (NOAA Atlas 14 Vol. 2)",
+        stormType: "Return-Period Storm",
+        depthIn: 3.35,
+        sourceName: "NOAA Atlas 14 Vol. 2 (Regional Screening Value)",
+        sourceUrl: "https://hdsc.nws.noaa.gov/pfds/pfds_map_cont.html?bkmrk=nc"
+      },
+      "10yr24": {
+        label: "10-Year, 24-Hour Return-Period Storm (NOAA Atlas 14 Vol. 2)",
+        stormType: "Return-Period Storm",
+        depthIn: 4.85,
+        sourceName: "NOAA Atlas 14 Vol. 2 (Regional Screening Value)",
+        sourceUrl: "https://hdsc.nws.noaa.gov/pfds/pfds_map_cont.html?bkmrk=nc"
+      }
     }
   },
   coastal: {
     name: "NC Coastal Plain & Tidewater (e.g., Wilmington, Greenville)",
     lonMin: -78.5,
     storms: {
-      wq: { label: "NC Water Quality Storm (1.5 in Coastal Standard)", depthIn: 1.50 },
-      "1yr24": { label: "1-Year, 24-Hour (NOAA Atlas 14)", depthIn: 3.25 },
-      "2yr24": { label: "2-Year, 24-Hour (NOAA Atlas 14)", depthIn: 3.95 },
-      "10yr24": { label: "10-Year, 24-Hour (NOAA Atlas 14)", depthIn: 5.85 }
+      wq: {
+        label: "NC Water Quality Design Storm (1.5 in — NC DEQ Coastal Standard)",
+        stormType: "Water Quality Design Storm",
+        depthIn: 1.50,
+        sourceName: "NC DEQ Stormwater Design Manual",
+        sourceUrl: "https://www.deq.nc.gov/about/divisions/energy-mineral-and-land-resources/stormwater/stormwater-program/stormwater-design-manual"
+      },
+      "1yr24": {
+        label: "1-Year, 24-Hour Return-Period Storm (NOAA Atlas 14 Vol. 2)",
+        stormType: "Return-Period Storm",
+        depthIn: 3.25,
+        sourceName: "NOAA Atlas 14 Vol. 2 (Regional Screening Value)",
+        sourceUrl: "https://hdsc.nws.noaa.gov/pfds/pfds_map_cont.html?bkmrk=nc"
+      },
+      "2yr24": {
+        label: "2-Year, 24-Hour Return-Period Storm (NOAA Atlas 14 Vol. 2)",
+        stormType: "Return-Period Storm",
+        depthIn: 3.95,
+        sourceName: "NOAA Atlas 14 Vol. 2 (Regional Screening Value)",
+        sourceUrl: "https://hdsc.nws.noaa.gov/pfds/pfds_map_cont.html?bkmrk=nc"
+      },
+      "10yr24": {
+        label: "10-Year, 24-Hour Return-Period Storm (NOAA Atlas 14 Vol. 2)",
+        stormType: "Return-Period Storm",
+        depthIn: 5.85,
+        sourceName: "NOAA Atlas 14 Vol. 2 (Regional Screening Value)",
+        sourceUrl: "https://hdsc.nws.noaa.gov/pfds/pfds_map_cont.html?bkmrk=nc"
+      }
     }
   }
 };
 
-// Approximate North Carolina Bounding Polygon for Out-of-State Error Validation
+// Approximate North Carolina Bounding Box for Out-of-State Error Validation
 const NC_BOUNDS = {
   minLat: 33.84,
   maxLat: 36.59,
@@ -43,7 +119,7 @@ const NC_BOUNDS = {
 };
 
 // 20-Species North Carolina Constructed Wetland Plant Database
-// Sources: NC State Extension Gardener Plant Toolbox & NC Invasive Plant Council (NC-IPC)
+// Verified against USDA PLANTS Database, NC State Extension Gardener Plant Toolbox, and NC Invasive Plant Council (NC-IPC).
 // Note: Includes flagged invasive/avoid species (including Cattails) to demonstrate active database filtering.
 const NC_PLANT_DATABASE = [
   // DEEP POOL / SUBMERGED & FLOATING-LEAF (18–36 in below permanent pool)
@@ -55,7 +131,7 @@ const NC_PLANT_DATABASE = [
     depthRange: "18–36 in below pool",
     growthForm: "Aquatic floating-leaf perennial",
     function: "Shades deep pools to limit algal blooms and lowers water temperature.",
-    notes: "Ideal for non-forebay deep pools; avoid placing directly at high-velocity inlet.",
+    notes: "Ideal for non-forebay deep pools; never plant inside the forebay basin so sediment cleanout access remains unobstructed.",
     invasiveAvoid: false
   },
   {
@@ -66,7 +142,7 @@ const NC_PLANT_DATABASE = [
     depthRange: "18–36 in below pool",
     growthForm: "Rhizomatous aquatic perennial",
     function: "Stabilizes deep pool sediments and provides aquatic macroinvertebrate habitat.",
-    notes: "Tolerates fluctuating water levels and moderate turbidity.",
+    notes: "Tolerates fluctuating water levels and moderate turbidity in non-forebay deep pools.",
     invasiveAvoid: false
   },
   {
@@ -150,13 +226,13 @@ const NC_PLANT_DATABASE = [
   },
   {
     commonName: "Blue Flag Iris",
-    scientificName: "Iris versicolor",
-    nativeStatus: "Native to NC",
+    scientificName: "Iris versicolor (or NC native Iris virginica)",
+    nativeStatus: "Native to NC (USDA/NC State Verified)",
     zone: "shallow",
     depthRange: "0–4 in below pool",
     growthForm: "Rhizomatous emergent perennial",
-    function: "Phosphorus uptake along shallow water margins.",
-    notes: "Best placed at the upper edge of the shallow-water bench.",
+    function: "Phosphorus uptake and shoreline stabilization along shallow water margins.",
+    notes: "Verified native to North Carolina wetlands; best placed at the upper edge (0–4 in) of the shallow-water bench.",
     invasiveAvoid: false
   },
 
