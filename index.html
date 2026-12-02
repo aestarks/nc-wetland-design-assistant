@@ -49,18 +49,19 @@
 
       <div id="location-box" class="info-box">
         <strong>Detected NC Region:</strong> <span id="detected-region">Draw polygons to detect location</span><br />
-        <strong>Design Rainfall Depth ($P$):</strong> <span id="detected-rain">—</span>
+        <strong>Design Rainfall Depth ($P$):</strong> <span id="detected-rain">—</span><br />
+        <small id="detected-rain-source">Sources: <a href="https://www.deq.nc.gov/about/divisions/energy-mineral-and-land-resources/stormwater/stormwater-program/stormwater-design-manual" target="_blank" rel="noopener noreferrer">NC DEQ Stormwater Manual</a> &amp; <a href="https://hdsc.nws.noaa.gov/pfds/pfds_map_cont.html?bkmrk=nc" target="_blank" rel="noopener noreferrer">NOAA Atlas 14 Vol. 2</a></small>
       </div>
 
       <h2>2. Watershed Parameters</h2>
       <form id="design-form">
         <label for="storm-select">
-          Design Storm / Return Period
+          Design Storm (Water Quality vs. Return-Period)
           <select id="storm-select" required>
-            <option value="wq" selected>NC Water Quality Storm (1-yr / ~1.0–1.5 in event)</option>
-            <option value="1yr24">1-Year, 24-Hour Storm (NOAA Atlas 14)</option>
-            <option value="2yr24">2-Year, 24-Hour Storm (NOAA Atlas 14)</option>
-            <option value="10yr24">10-Year, 24-Hour Storm (NOAA Atlas 14)</option>
+            <option value="wq" selected>NC Water Quality Design Storm (1.0 in Piedmont/Mtn; 1.5 in Coastal)</option>
+            <option value="1yr24">1-Year, 24-Hour Return-Period Storm (NOAA Atlas 14)</option>
+            <option value="2yr24">2-Year, 24-Hour Return-Period Storm (NOAA Atlas 14)</option>
+            <option value="10yr24">10-Year, 24-Hour Return-Period Storm (NOAA Atlas 14)</option>
           </select>
         </label>
 
@@ -82,7 +83,7 @@
 
         <label for="drawdown-days">
           Target Drawdown Time (Days, allowed: 2–5)
-          <input type="number" id="drawdown-days" min="1" max="10" step="0.5" value="3" required />
+          <input type="number" id="drawdown-days" min="0.5" max="14" step="0.5" value="3" required />
         </label>
 
         <div id="error-banner" class="error-banner hidden" role="alert"></div>
@@ -140,13 +141,15 @@
 
         <!-- Design Criteria Pass/Fail Checklist -->
         <div class="card">
-          <h3>BIOE 434 / NC Stormwater Design Criteria Check</h3>
+          <h3>BIOE 434 / NC Stormwater Design Criteria Check (All 12 Rubric Requirements)</h3>
+          <p class="hint">Distinguishes <strong>Calculated Compliance</strong> (verified mathematically from site inputs) from <strong>Field Verification Required</strong> items (require civil grading plans, geotechnical testing, and construction inspection).</p>
           <table class="data-table">
             <thead>
               <tr>
-                <th>Design Criterion</th>
+                <th># &amp; Design Criterion</th>
                 <th>Required Standard</th>
                 <th>Calculated / Proposed Value</th>
+                <th>Verification Basis</th>
                 <th>Status</th>
               </tr>
             </thead>
@@ -194,17 +197,23 @@
         <p><code>Rv = 0.05 + 0.009 × I</code> (where <code>I</code> is percent imperviousness, 0–100)</p>
         <p><code>V_runoff (ft³) = (P / 12) × Rv × A_drainage (ft²)</code></p>
 
-        <h3>2. Wetland Surface Area &amp; Storage Sizing</h3>
+        <h3>2. Wetland Surface Area, Storage Estimate &amp; Feasibility Thresholds</h3>
         <p>Maximum temporary ponding depth above permanent pool: <code>d_temp ≤ 15 in (1.25 ft)</code>.</p>
         <p>Required wetland surface area at maximum ponding depth: <code>A_req (ft²) = V_runoff / 1.25 ft</code>.</p>
+        <p>Simplified estimated available storage volume: <code>V_avail_est (ft³) = A_available × 1.25 ft</code> (assumes uniform 15-inch vertical bounce across the entire footprint without side-slope volume deduction).</p>
         <p>Actual temporary ponding depth on proposed site: <code>d_actual (in) = (V_runoff / A_available) × 12</code>.</p>
+        <ul>
+          <li><strong>TOO SMALL (<code>A_available / A_req &lt; 1.00</code>):</strong> Available storage is less than <code>V_runoff</code>, causing temporary ponding to exceed the strict 15-inch maximum limit.</li>
+          <li><strong>MARGINAL (<code>1.00 ≤ A_available / A_req &lt; 1.15</code>):</strong> Meets the 15-inch ponding limit (13.0–15.0 in) with less than a 15% area buffer for perimeter berms, side slopes, and grading tolerances.</li>
+          <li><strong>ADEQUATE (<code>A_available / A_req ≥ 1.15</code>):</strong> Provides at least a 15% footprint buffer beyond minimum required storage area.</li>
+        </ul>
 
         <h3>3. Conceptual Geometry (3:1 Length-to-Width Ratio)</h3>
         <p>To prevent hydraulic short-circuiting: <code>W = √(A_design / 3)</code>, <code>L = 3 × W</code>.</p>
 
         <h3>4. Zone Allocation &amp; Depth Standards</h3>
         <ul>
-          <li><strong>Forebay:</strong> 12.5% of surface area (target 10–15%), 24–40 in below permanent pool (design: 36 in).</li>
+          <li><strong>Forebay:</strong> 12.5% of surface area (target 10–15%), 24–40 in below permanent pool (design: 36 in). Kept unplanted in deep basin with equipment access for sediment cleanout.</li>
           <li><strong>Non-Forebay Deep Pools:</strong> 10% of surface area (target 5–15%), ≥18 in below permanent pool (design: 24 in).</li>
           <li><strong>Shallow-Water Zone:</strong> 40% of surface area (target 35–45%), 0–9 in below permanent pool (design: 6 in).</li>
           <li><strong>Temporary-Inundation Zone:</strong> 37.5% of surface area (target 30–45%), 0–15 in above permanent pool.</li>
@@ -214,14 +223,15 @@
         <ul>
           <li><strong>Drawdown Time:</strong> Target 2–5 days (48–120 hours) via orifice/weir outlet control. Average outflow rate <code>Q_avg = V_runoff / (T_drawdown × 86,400)</code>.</li>
           <li><strong>Shallow-Water Planting Density:</strong> Minimum 50 herbaceous plugs per 200 ft² (<code>0.25 plants/ft²</code>).</li>
-          <li><strong>Embankment / Fill Slopes:</strong> Non-clumping turf grass only (no trees or woody shrubs).</li>
+          <li><strong>Embankment / Fill Slopes:</strong> Non-clumping, sod-forming turf grass only (no clumping bunchgrasses, trees, or woody shrubs).</li>
         </ul>
 
-        <h3>6. Data &amp; Regulatory Sources</h3>
+        <h3>6. Rainfall Distinction &amp; Regulatory Data Sources</h3>
         <ul>
-          <li><strong>Rainfall Data:</strong> NOAA Atlas 14 Volume 2 (Precipitation-Frequency Atlas of the United States, North Carolina).</li>
-          <li><strong>Design Standards:</strong> NC Department of Environmental Quality (NC DEQ) Stormwater Design Manual — Chapter C-4 (Constructed Stormwater Wetlands).</li>
-          <li><strong>Plant &amp; Invasive Screening:</strong> NC State Extension Gardener Plant Toolbox &amp; NC Invasive Plant Council (NC-IPC).</li>
+          <li><strong>Water Quality Design Storm vs. Return-Period Storms:</strong> The <em>NC Water Quality Storm</em> (1.0 in Piedmont/Mountains; 1.5 in Coastal Plain) is a regulatory pollutant-treatment standard set by NC DEQ, whereas 1-yr, 2-yr, and 10-yr 24-hr events are statistical return-period storms from NOAA Atlas 14 used for hydraulic routing and overflow sizing.</li>
+          <li><strong>NC DEQ Stormwater Design Manual (Chapter C-4 — Stormwater Wetlands):</strong> <a href="https://www.deq.nc.gov/about/divisions/energy-mineral-and-land-resources/stormwater/stormwater-program/stormwater-design-manual" target="_blank" rel="noopener noreferrer">deq.nc.gov Stormwater Design Manual</a></li>
+          <li><strong>NOAA Atlas 14 Volume 2 (Precipitation-Frequency Atlas for North Carolina):</strong> <a href="https://hdsc.nws.noaa.gov/pfds/pfds_map_cont.html?bkmrk=nc" target="_blank" rel="noopener noreferrer">hdsc.nws.noaa.gov PFDS North Carolina</a></li>
+          <li><strong>Plant &amp; Invasive Screening:</strong> <a href="https://plants.ces.ncsu.edu/" target="_blank" rel="noopener noreferrer">NC State Extension Gardener Plant Toolbox</a> &amp; <a href="https://nc-ipc.weebly.com/" target="_blank" rel="noopener noreferrer">NC Invasive Plant Council (NC-IPC)</a>.</li>
         </ul>
       </div>
     </div>
